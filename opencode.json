@@ -1,0 +1,40 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "compaction": {
+    "auto": true,
+    "prune": true,
+    "reserved": 15000
+  },
+  "default_agent": "build",
+  "mcp": {
+    /**
+     * Add project-specific MCP servers here.
+     * Examples:
+     * "api-docs": {
+     *   "type": "remote",
+     *   "url": "https://your-api-docs-server.example.com/mcp"
+     * },
+     * "ui-library": {
+     *   "type": "local",
+     *   "command": ["npx", "your-ui-mcp@latest"]
+     * }
+     */
+  },
+  "permission": {
+    "read": "allow",
+    "edit": "allow",
+    "glob": "allow",
+    "grep": "allow",
+    "bash": {
+      "*": "ask",
+      "pnpm *": "allow",
+      "npm *": "allow",
+      "npx *": "allow",
+      "ls *": "allow",
+      "git *": "ask"
+    },
+    "task": "allow",
+    "skill": "allow",
+    "webfetch": "allow"
+  }
+}
